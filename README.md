@@ -169,6 +169,19 @@ Interactive API reference: <http://localhost:8000/api/docs>
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, coding conventions, and how to run checks before opening a pull request.
 
+## Related projects
+
+More open-source projects by the same author:
+
+| Project | What it is |
+|---|---|
+| [wiki-llm](https://github.com/taikt/wiki-llm) | LLM-powered personal wiki with hybrid RAG — web app, Electron desktop app and VS Code extension |
+| [free-llm-picker](https://github.com/taikt/free-llm-picker) | VS Code extension: use free LLM providers (OpenRouter, Groq, Gemini, NVIDIA NIM…) inside Copilot Chat |
+| [llm-wiki-skill](https://github.com/taikt/llm-wiki-skill) | Agent skill that turns your notes and documents into a personal markdown LLM wiki |
+| [cpp-executor](https://github.com/taikt/cpp-executor) | High-performance C++20 event loop framework — messages, timers, promises and coroutines |
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE). Free for personal and commercial use.
