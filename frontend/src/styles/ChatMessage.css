@@ -1,0 +1,393 @@
+/* ==================== MESSAGE CONTAINER ==================== */
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User message - align right */
+.chat-message-user {
+  align-items: flex-end;
+}
+
+/* Assistant message - align left */
+.chat-message-assistant {
+  align-items: flex-start;
+}
+
+/* ✅ REMOVED: Avatar styles - no longer needed */
+
+/* ==================== MESSAGE BUBBLE ==================== */
+.chat-message-bubble {
+  max-width: 70%;
+  background: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+.chat-message-user .chat-message-bubble {
+  background: #f0f4ff;
+  border-color: #dbeafe;
+}
+
+/* ==================== HEADER ==================== */
+.chat-message-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* ✅ REMOVED: Role styles - do not show "You" / "Assistant" */
+
+.chat-message-timestamp {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.chat-message-user .chat-message-timestamp {
+  color: #6b7280;
+}
+
+/* ==================== BODY ==================== */
+.chat-message-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.chat-message-content {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ==================== CITATION LINKS ==================== */
+.citation-link {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.citation-link:hover {
+  background-color: #dbeafe;
+  text-decoration: underline;
+  transform: translateY(-1px);
+}
+
+.chat-message-user .citation-link {
+  color: #1e40af;
+}
+
+.chat-message-user .citation-link:hover {
+  background-color: #bfdbfe;
+}
+
+/* ==================== PROCESSING STATE ==================== */
+.chat-message-processing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.processing-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.processing-text {
+  color: #6b7280;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ==================== ERROR STATE ==================== */
+.chat-message-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.error-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.error-content {
+  flex: 1;
+}
+
+.error-title {
+  font-weight: 600;
+  color: #dc2626;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.error-detail {
+  font-size: 13px;
+  color: #991b1b;
+  margin: 0;
+}
+
+/* ==================== SOURCES ==================== */
+.chat-message-sources {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-message-user .chat-message-sources {
+  border-top-color: #bfdbfe;
+}
+
+.sources-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-message-user .sources-header {
+  color: #4b5563;
+}
+
+/* ==================== CITATION MODAL ==================== */
+.citation-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.citation-modal {
+  background: white;
+  border-radius: 16px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.citation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.citation-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.citation-close-btn {
+  background: white;
+  border: 1px solid #e5e7eb;
+  font-size: 18px;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+
+.citation-close-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.citation-body {
+  padding: 24px;
+}
+
+/* ==================== CITATION META ==================== */
+.citation-meta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 14px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.citation-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.meta-icon {
+  font-size: 16px;
+}
+
+.meta-label {
+  font-weight: 600;
+  color: #6b7280;
+  min-width: 55px;
+}
+
+.meta-value {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+/* ==================== CITATION PREVIEW ==================== */
+.citation-preview-section {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.preview-title {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.preview-text {
+  margin: 0;
+  padding: 14px;
+  line-height: 1.6;
+  color: #1f2937;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: white;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .chat-message-bubble {
+    max-width: 85%;
+  }
+
+  .citation-modal {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .citation-header {
+    padding: 14px 16px;
+  }
+
+  .citation-header h3 {
+    font-size: 16px;
+  }
+
+  .citation-body {
+    padding: 16px;
+  }
+
+  .citation-meta-section {
+    padding: 12px;
+  }
+}
+
+/* ==================== SCROLLBAR ==================== */
+.citation-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.citation-modal::-webkit-scrollbar-track {
+  background: #f9fafb;
+}
+
+.citation-modal::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.citation-modal::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}

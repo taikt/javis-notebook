@@ -1,0 +1,97 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor black
+  FontSize 12
+  RoundCorner 4
+}
+
+' Fields marked <<FK ...>> = foreign key target
+entity "users" as users {
+  * id : UUID
+  --
+  avatar_url : VARCHAR(500)
+  created_at : TIMESTAMP
+  display_name : VARCHAR(255)
+  email : VARCHAR(255)
+  google_id : VARCHAR(255)
+  is_verified : BOOLEAN
+  password_hash : VARCHAR(255)
+  updated_at : TIMESTAMP
+  verification_token : VARCHAR(255)
+}
+
+entity "notebooks" as notebooks {
+  * id : UUID
+  --
+  created_at : TIMESTAMP
+  description : TEXT
+  emoji : VARCHAR(10)
+  is_featured : BOOLEAN
+  title : VARCHAR(500) NOT NULL
+  updated_at : TIMESTAMP
+  user_id : UUID <<FK users.id>> NOT NULL
+}
+
+entity "tokens" as tokens {
+  * id : UUID
+  --
+  created_at : TIMESTAMP
+  expires_at : TIMESTAMP
+  token : VARCHAR(64) NOT NULL
+  user_id : UUID <<FK users.id>> NOT NULL
+}
+
+entity "conversations" as conversations {
+  * id : UUID
+  --
+  created_at : TIMESTAMP
+  notebook_id : UUID <<FK notebooks.id>> NOT NULL
+  title : VARCHAR(500)
+  updated_at : TIMESTAMP
+}
+
+entity "messages" as messages {
+  * id : UUID
+  --
+  content : TEXT NOT NULL
+  conversation_id : UUID <<FK conversations.id>> NOT NULL
+  created_at : TIMESTAMP
+  error : TEXT
+  message_metadata : JSON
+  role : VARCHAR(20) NOT NULL
+  status : VARCHAR(20) NOT NULL
+  updated_at : TIMESTAMP
+}
+
+entity "sources" as sources {
+  * id : UUID
+  --
+  chunk_count : INTEGER
+  created_at : TIMESTAMP NOT NULL
+  error_message : TEXT
+  file_name : VARCHAR(500) NOT NULL
+  file_size : BIGINT
+  file_type : VARCHAR(50) NOT NULL
+  file_url : TEXT NOT NULL
+  index_name : VARCHAR(255)
+  notebook_id : UUID <<FK notebooks.id>> NOT NULL
+  status : VARCHAR(50)
+  updated_at : TIMESTAMP NOT NULL
+}
+
+' Relations derived from models:
+' child FK NOT NULL => child requires parent; parent may have 0..* children
+users ||--o{ notebooks : "0..*"
+users ||--o{ tokens : "0..*"
+
+notebooks ||--o{ conversations : "0..*"
+conversations ||--o{ messages : "0..*"
+
+notebooks ||--o{ sources : "0..*"
+
+@enduml

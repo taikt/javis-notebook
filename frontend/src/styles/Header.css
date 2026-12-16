@@ -1,0 +1,18 @@
+/* keep container rule if other pages use it; header-specific adjustments below */
+.container {
+    max-width: 1280px;
+  }
+  
+  /* reduce padding on header and push title+emoji close to left edge */
+  .left-group {
+    margin-left: 6px; /* small gap from viewport edge */
+  }
+  
+  /* Smooth transitions */
+  header button {
+    transition: all 0.2s ease;
+  }
+  
+  header button:active {
+    transform: scale(0.95);
+  }

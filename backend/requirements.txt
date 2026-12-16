@@ -1,0 +1,45 @@
+# Core
+fastapi
+uvicorn[standard]
+pydantic[email]
+pydantic-settings
+
+# Database
+sqlalchemy
+alembic
+psycopg2-binary
+
+# Authentication
+passlib[bcrypt]
+bcrypt==4.1.2
+python-multipart
+authlib
+httpx
+google-auth
+google-auth-oauthlib
+
+# Redis
+redis
+
+# RAG & Embeddings
+langchain
+langchain-community
+# this is classic langchain
+# langchain-core
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+langchain-text-splitters
+
+# Document parsing
+PyMuPDF
+#python-docx
+pandas
+#openpyxl
+#unstructured
+#python-pptx
+
+# Utils
+python-dotenv
+loguru
+openai

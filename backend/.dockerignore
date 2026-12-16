@@ -1,0 +1,63 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Storage (runtime data - will be mounted)
+storage/
+*.db
+*.sqlite
+*.log
+
+# Alembic backups
+alembic/versions_backup/
+alembic/*_backup/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+
+# Tests
+coverage/
+htmlcov/
+*.test.*
+*.spec.*
+__tests__/
+tests/
+
+# Node (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# Temp files
+*.bak
+*.tmp
+*.temp

@@ -1,0 +1,64 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    container_name: notebook_postgres
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-notebook_user}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-notebook_pass}"
+      POSTGRES_DB: "${POSTGRES_DB:-notebooklm}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - notebook_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-notebook_user} -d ${POSTGRES_DB:-notebooklm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: notebook_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - notebook_redisdata:/data
+    restart: unless-stopped
+
+  backend:
+    image: taikt/javis-notebook-backend-arm64:1.0   # <-- using Docker Hub user `taikt`, tag `1.0`
+    container_name: notebook_backend
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads:/app/storage   # persist only storage; do NOT mount source code
+    restart: unless-stopped
+
+  frontend:
+    image: taikt/javis-notebook-frontend-arm64:1.0   # <-- example frontend image
+    container_name: notebook_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  notebook_pgdata:
+  notebook_redisdata:
+  uploads:

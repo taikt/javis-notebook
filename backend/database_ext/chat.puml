@@ -1,0 +1,128 @@
+@startuml
+left to right direction
+skinparam entityStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor black
+  FontSize 12
+  RoundCorner 4
+}
+
+' --- Conventions / notes ---
+' Fields marked <<FK table.col>> = foreign key -> target
+' Cardinality labels follow: "0..*" or "1..*" etc.
+' Add DB indexes on foreign keys and frequently queried columns (created_at, conversation_id, sender_id).
+
+entity "users" as users {
+  * id : UUID
+  --
+  display_name : VARCHAR(255) NOT NULL
+  email : VARCHAR(255) UNIQUE
+  avatar_url : VARCHAR(500)
+  is_active : BOOLEAN DEFAULT true
+  created_at : TIMESTAMP NOT NULL
+}
+
+entity "conversations" as conversations {
+  * id : UUID
+  --
+  type : VARCHAR(20) NOT NULL        ' e.g. "dm" or "group"
+  title : VARCHAR(255)
+  created_by : UUID <<FK users.id>> NOT NULL
+  created_at : TIMESTAMP NOT NULL
+  is_archived : BOOLEAN DEFAULT false
+}
+
+entity "conversation_members" as members {
+  * id : UUID
+  --
+  conversation_id : UUID <<FK conversations.id>> NOT NULL
+  user_id : UUID <<FK users.id>> NOT NULL
+  role : VARCHAR(20) DEFAULT 'member'   ' member | admin
+  joined_at : TIMESTAMP NOT NULL
+  last_read_message_id : UUID <<FK messages.id>>
+  last_read_at : TIMESTAMP
+  ' UNIQUE(conversation_id, user_id)
+}
+
+entity "messages" as messages {
+  * id : UUID
+  --
+  conversation_id : UUID <<FK conversations.id>> NOT NULL
+  sender_id : UUID <<FK users.id>> NOT NULL
+  parent_message_id : UUID <<FK messages.id>>
+  content : TEXT NOT NULL
+  content_type : VARCHAR(50) DEFAULT 'text'  ' text, system, attachment-ref, etc.
+  created_at : TIMESTAMP NOT NULL
+  edited : BOOLEAN DEFAULT false
+  edited_at : TIMESTAMP
+  deleted : BOOLEAN DEFAULT false
+}
+
+entity "attachments" as attachments {
+  * id : UUID
+  --
+  message_id : UUID <<FK messages.id>> NOT NULL
+  file_name : VARCHAR(500)
+  file_url : TEXT NOT NULL
+  file_size : BIGINT
+  mime_type : VARCHAR(100)
+  created_at : TIMESTAMP NOT NULL
+}
+
+entity "message_reactions" as reactions {
+  * id : UUID
+  --
+  message_id : UUID <<FK messages.id>> NOT NULL
+  user_id : UUID <<FK users.id>> NOT NULL
+  reaction : VARCHAR(50) NOT NULL     ' like, heart, thumbs_up, etc.
+  created_at : TIMESTAMP NOT NULL
+  ' UNIQUE(message_id, user_id)  -- enforce one active reaction per user/message (optional)
+}
+
+entity "read_receipts" as receipts {
+  * id : UUID
+  --
+  message_id : UUID <<FK messages.id>> NOT NULL
+  user_id : UUID <<FK users.id>> NOT NULL
+  read_at : TIMESTAMP NOT NULL
+  ' UNIQUE(message_id, user_id)
+}
+
+entity "device_sessions" as sessions {
+  * id : UUID
+  --
+  user_id : UUID <<FK users.id>> NOT NULL
+  device_info : VARCHAR(255)
+  last_active_at : TIMESTAMP
+  created_at : TIMESTAMP NOT NULL
+  revoked : BOOLEAN DEFAULT false
+}
+
+' --- Relations ---
+' conversation_members implements many-to-many between users and conversations
+users ||--o{ members : "0..*"
+conversations ||--o{ members : "1..*"   ' business: conversation should have >=1 member (app-level)
+
+' messages belong to one conversation and one sender
+conversations ||--o{ messages : "0..*"
+users ||--o{ messages : "0..*"  ' user may send many messages
+messages }o--|| users : "1"      ' message.sender_id -> users.id (each message has 1 sender)
+
+' replies
+messages ||--o{ messages : "0..*"  ' parent -> children (self-relation)
+
+' attachments, reactions, receipts tied to messages
+messages ||--o{ attachments : "0..*"
+messages ||--o{ reactions : "0..*"
+messages ||--o{ receipts : "0..*"
+
+' helper relations
+users ||--o{ reactions : "0..*"
+users ||--o{ receipts : "0..*"
+users ||--o{ sessions : "0..*"
+
+@enduml
